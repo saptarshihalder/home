@@ -1,17 +1,24 @@
-const scenes = 115;
+const scenes = 215;
 const scene = document.querySelector(".scene");
-let lastScene = -1;
+let seen = [];
 
 try {
-  lastScene = Number(localStorage.getItem("scene") ?? -1);
+  seen = JSON.parse(localStorage.getItem("seen") ?? "[]");
+  if (!Array.isArray(seen)) seen = [];
 } catch {}
 
-let pick = Math.floor(Math.random() * scenes);
-if (pick === lastScene) pick = (pick + 1) % scenes;
+const fresh = [];
+for (let i = 0; i < scenes; i++) {
+  if (!seen.includes(i)) fresh.push(i);
+}
+
+const pick = fresh[Math.floor(Math.random() * fresh.length)];
 scene.style.backgroundImage = `url("./scenes/${String(pick + 1).padStart(2, "0")}.svg")`;
+scene.style.transform = `scale(${(1 + Math.random() * 0.14).toFixed(3)})`;
 
 try {
-  localStorage.setItem("scene", pick);
+  localStorage.setItem("seen", JSON.stringify([pick, ...seen].slice(0, 150)));
+  localStorage.removeItem("scene");
 } catch {}
 
 const volume = 0.22;

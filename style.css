@@ -39,6 +39,7 @@ body::before {
   inset: 0;
   z-index: -2;
   background: no-repeat center / 100% 100%;
+  transform-origin: 100% 100%;
   pointer-events: none;
 }
 
