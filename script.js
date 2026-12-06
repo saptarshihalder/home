@@ -1,4 +1,4 @@
-const scenes = 215;
+const scenes = 230;
 const scene = document.querySelector(".scene");
 let seen = [];
 
