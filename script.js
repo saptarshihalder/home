@@ -1,4 +1,4 @@
-const scenes = 15;
+const scenes = 115;
 const scene = document.querySelector(".scene");
 let lastScene = -1;
 
