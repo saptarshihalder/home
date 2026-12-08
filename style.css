@@ -13,10 +13,14 @@ html {
   min-height: 100%;
   background:
     radial-gradient(50rem 32rem at 0 0, rgb(70 84 108 / .12), transparent),
+    radial-gradient(60rem 34rem at 100% 100%, rgb(70 84 108 / .07), transparent),
     linear-gradient(#131922, #0c1016) var(--bg);
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   max-width: 62rem;
   margin: 0 auto;
   padding: 0 clamp(1.4rem, 7vw, 6.5rem);
@@ -32,6 +36,21 @@ body::before {
   z-index: -1;
   background: radial-gradient(120% 90% at 50% 30%, transparent 40%, rgb(4 6 10 / .42));
   pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .035;
+  pointer-events: none;
+}
+
+main {
+  flex: 1;
+  animation: settle 1.6s ease both;
 }
 
 .scene {
@@ -114,7 +133,7 @@ header {
 
 .menu:hover i { background: var(--ink); }
 
-.opening { padding: 15vh 0 7rem; }
+.opening { padding: 12vh 0 7rem; }
 
 h1 {
   color: var(--ink);
@@ -220,8 +239,8 @@ summary::-webkit-details-marker { display: none; }
 }
 
 section > .path::before {
-  bottom: -9rem;
-  background: linear-gradient(rgb(255 255 255 / .04), rgb(255 255 255 / .13) 60%, transparent);
+  bottom: -8rem;
+  background: linear-gradient(rgb(255 255 255 / .04), rgb(255 255 255 / .13) 40%, transparent);
 }
 
 section > .path > li:nth-child(1) { --pale: #737982; }
@@ -327,7 +346,7 @@ section > .path > li:nth-child(2) > details > summary::before { scale: .85; back
 .inner .story p { font-size: .92rem; }
 
 footer {
-  margin-top: 12rem;
+  margin-top: 9rem;
   padding: 2rem 0 4rem;
   border-top: 1px solid var(--faint);
   color: var(--dim);
@@ -481,6 +500,10 @@ footer {
   }
 }
 
+@keyframes settle {
+  from { opacity: 0; }
+}
+
 @keyframes arrive {
   from {
     opacity: 0;
@@ -512,6 +535,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   .drawer[open] { animation: none; }
+  main { animation: none; }
   .path > .now > details > summary::before { animation: none; }
   .toggles button { transition: none; }
   .elsewhere a::before { transition: none; }
