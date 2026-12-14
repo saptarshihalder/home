@@ -294,8 +294,11 @@ summary::-webkit-details-marker { display: none; }
   --date: 9rem;
   --rail: 10.25rem;
   --start: 12rem;
+  --gutter: 1.5rem;
   --sy: 1.625rem;
+  --py: .98rem;
   --star: 22px;
+  --dot: 14px;
   position: relative;
   margin-top: 3rem;
   padding: 0;
@@ -392,6 +395,19 @@ section > .path > li:nth-child(2) {
 
 .path > .now.lit > details > summary::before { animation: twinkle 2.4s var(--sway) 2; }
 
+.path > li > details[open] > summary::after {
+  content: "";
+  position: absolute;
+  top: var(--sy);
+  bottom: calc(-.25rem - var(--py));
+  left: calc(var(--rail) + var(--x));
+  width: calc(var(--start) - var(--rail) - var(--x));
+  background: var(--link) center / 100% 100% no-repeat;
+  opacity: var(--glow, 1);
+  pointer-events: none;
+  animation: settle .6s var(--out);
+}
+
 .path summary span {
   color: var(--pale);
   font-size: 1.125rem;
@@ -422,9 +438,62 @@ section > .path > li:nth-child(2) {
   text-align: right;
 }
 
-.story { padding: .25rem 0 2.25rem var(--start); }
+.story { padding: .25rem 0 2.25rem calc(var(--start) + var(--gutter)); }
 .story p { max-width: 31rem; }
 details[open] > .story { animation: recall .6s var(--out); }
+
+.story > *, .hobbies li { position: relative; }
+
+.story > :nth-child(3n + 1), .hobbies li:nth-child(3n + 1) {
+  --x: 0rem;
+  --next: .625rem;
+  --flip: 1;
+}
+
+.story > :nth-child(3n + 2), .hobbies li:nth-child(3n + 2) {
+  --x: .625rem;
+  --next: .25rem;
+  --flip: -1;
+}
+
+.story > :nth-child(3n), .hobbies li:nth-child(3n) {
+  --x: .25rem;
+  --next: 0rem;
+  --flip: -1;
+}
+
+.story > p::before, .group > summary::before, .hobbies li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--py) - var(--dot) / 2);
+  left: calc(var(--x) - var(--gutter) - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--star-dim) center / contain no-repeat;
+  opacity: calc(var(--glow, 1) * .8);
+}
+
+.story > :not(:last-child)::after, .hobbies li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--py);
+  bottom: calc(-1.125rem - var(--py));
+  left: calc(min(var(--x), var(--next)) - var(--gutter));
+  width: calc(max(var(--x), var(--next)) - min(var(--x), var(--next)));
+  background: var(--link) center / 100% 100% no-repeat;
+  opacity: var(--glow, 1);
+  scale: var(--flip) 1;
+  pointer-events: none;
+}
+
+.story > p:last-of-type::after { bottom: calc(-3.75rem - var(--py)); }
+
+.story > .group::after {
+  top: calc(1.25rem + var(--py));
+  bottom: calc(-1.25rem - var(--py));
+}
+
+.hobbies li:not(:last-child)::after { bottom: calc(-.75rem - var(--py)); }
 
 .story a, .hobbies a {
   padding-bottom: .25rem;
@@ -446,6 +515,7 @@ details[open] > .story { animation: recall .6s var(--out); }
 .group + .group { margin-top: 0; }
 
 .group > summary {
+  position: relative;
   padding: 1.25rem 0 1rem;
   color: var(--pale);
   font-style: italic;
@@ -454,6 +524,26 @@ details[open] > .story { animation: recall .6s var(--out); }
 }
 
 .group > summary:hover { color: var(--ink); }
+
+.group > summary::before {
+  --dot: 18px;
+  top: calc(1.25rem + var(--py) - var(--dot) / 2);
+  opacity: var(--glow, 1);
+  transition: opacity .22s var(--out), scale .22s var(--out);
+}
+
+.group[open] > summary::before { background-image: var(--star-open); }
+
+.group > .inner::before {
+  content: "";
+  position: absolute;
+  top: calc(-1rem - var(--py));
+  left: calc(var(--x) - var(--gutter));
+  width: calc(var(--gutter) - var(--x));
+  height: calc(1rem + var(--py) + var(--sy));
+  background: var(--link) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 
 .path.inner {
   --date: auto;
@@ -572,6 +662,9 @@ footer a:hover {
 .close:active { translate: 0 1px; }
 
 .hobbies {
+  --gutter: 1.5rem;
+  --py: .98rem;
+  --dot: 15px;
   padding-top: 2.25rem;
   background: var(--line-b) top / 100% .625rem no-repeat;
 }
@@ -596,7 +689,7 @@ footer a:hover {
   display: grid;
   gap: .75rem;
   margin-top: 1.5rem;
-  padding: 0 0 0 1rem;
+  padding: 0 0 0 2rem;
   list-style: none;
   color: var(--pale);
 }
@@ -705,6 +798,7 @@ footer a:hover {
     --date: auto;
     --rail: .375rem;
     --start: 1.75rem;
+    --gutter: 1.375rem;
   }
 
   .path summary time {
@@ -720,6 +814,6 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main, .drawer[open], details[open] > .story, .typing .written .word span, .path > .now.lit > details > summary::before { animation: none; }
-  .menu i, .toggles button, .path summary span, .path > li > details > summary::before, .story a, .hobbies a, .group > summary, footer a, .close::before, .close::after, .elsewhere a, .elsewhere a::before { transition: none; }
+  main, .drawer[open], details[open] > .story, .typing .written .word span, .path > .now.lit > details > summary::before, .path > li > details[open] > summary::after { animation: none; }
+  .menu i, .toggles button, .path summary span, .path > li > details > summary::before, .story a, .hobbies a, .group > summary, .group > summary::before, footer a, .close::before, .close::after, .elsewhere a, .elsewhere a::before { transition: none; }
 }
