@@ -597,6 +597,19 @@ footer a:hover {
   color: var(--ink);
 }
 
+.footer-contact { flex: 1 0 100%; }
+
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.footer-contact svg { flex: none; }
+.footer-contact span { overflow-wrap: anywhere; }
+
 .drawer {
   box-sizing: border-box;
   inset: 0 0 0 auto;
